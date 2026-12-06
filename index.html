@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101713"><meta name="description" content="FITRANK 3.0 – dein persönliches Fitness-Ranking.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>FITRANK 3.0</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-mark">F</span><div><b>FITRANK</b><small>YOUR BODY. YOUR RANK.</small></div></div><button id="installBtn" class="ghost small hidden">Installieren</button></header>
+<main>
+<section class="hero panel">
+ <div class="eyebrow">OPERATOR PROFILE · <span id="today"></span></div>
+ <div class="hero-main"><div><div class="muted">DEIN DIENSTGRAD</div><h1 id="rankName">RECRUIT</h1><div class="xp-line"><strong id="xpTotal">0 XP</strong><span id="nextRank">Nächster Rang: PRIVATE</span></div></div><div class="rank-emblem" id="rankEmblem">★</div></div>
+ <div class="progress"><i id="rankProgress"></i></div><div class="progress-label"><span id="rankLevel">Level 0 / 10</span><span id="rankPercent">0%</span></div>
+ <div class="hero-stats"><div><b id="testsCount">0</b><small>TESTS</small></div><div><b id="bestRank">—</b><small>BESTER RANG</small></div><div><b id="streak">0</b><small>CHALLENGES</small></div></div>
+</section>
+<nav class="tabs" aria-label="Hauptnavigation">
+<button class="tab active" data-tab="overview">Übersicht</button><button class="tab" data-tab="test">Leistungstest</button><button class="tab" data-tab="camera">Kamera</button><button class="tab" data-tab="stats">Statistik</button><button class="tab" data-tab="missions">Challenges</button><button class="tab" data-tab="profile">Profil</button>
+</nav>
+<section id="overview" class="view active">
+ <div class="section-head"><div><div class="eyebrow">STATUSBERICHT</div><h2>Deine Einsatzbereitschaft</h2></div><span class="pill green">LOKAL GESPEICHERT</span></div>
+ <div class="grid four" id="disciplineCards"></div>
+ <div class="grid two">
+  <article class="panel"><div class="eyebrow">LETZTER TEST</div><h3 id="lastTestTitle">Noch kein Test</h3><p class="muted" id="lastTestDate">Starte deinen ersten Leistungstest.</p><button class="primary" data-goto="test">Test starten</button></article>
+  <article class="panel"><div class="eyebrow">TAGESZIEL</div><h3 id="dailyTitle">Beweise dich heute.</h3><p class="muted" id="dailyText">Schließe eine Challenge ab und sammle XP.</p><button class="secondary" data-goto="missions">Missionen ansehen</button></article>
+ </div>
+ <article class="panel"><div class="section-head"><h3>Deine Ranglaufbahn</h3><span class="muted">10 Stufen</span></div><div id="careerStrip" class="career-strip"></div></article>
+</section>
+<section id="test" class="view">
+ <div class="section-head"><div><div class="eyebrow">FITNESS ASSESSMENT</div><h2>Leistungstest</h2></div><span class="pill">4 DISZIPLINEN</span></div>
+ <p class="muted">Trage deine maximalen, technisch sauberen Wiederholungen ein. Bei Bulgarian Split Squats zählt die schwächere Seite. Ein Test wird als Verlaufseintrag gespeichert.</p>
+ <div class="test-grid">
+  <article class="panel test-card"><div class="exercise-icon">↑</div><h3>Liegestütze</h3><p class="muted">Oberkörper · Wiederholungen</p><label>Saubere Wiederholungen<input id="pushups" type="number" min="0" max="300" value="0" inputmode="numeric"></label><div class="level-line"><span>Level <b id="pushLevel">0</b>/10</span><span id="pushRank">Recruit</span></div><div class="mini-progress"><i id="pushBar"></i></div></article>
+  <article class="panel test-card"><div class="exercise-icon">◉</div><h3>Sit-ups</h3><p class="muted">Core · Wiederholungen</p><label>Saubere Wiederholungen<input id="situps" type="number" min="0" max="300" value="0" inputmode="numeric"></label><div class="level-line"><span>Level <b id="sitLevel">0</b>/10</span><span id="sitRank">Recruit</span></div><div class="mini-progress"><i id="sitBar"></i></div></article>
+  <article class="panel test-card"><div class="exercise-icon">⇵</div><h3>Bulgarian Split Squats</h3><p class="muted">Beine · Wiederholungen je Bein</p><div class="split-inputs"><label>Links<input id="splitL" type="number" min="0" max="200" value="0" inputmode="numeric"></label><label>Rechts<input id="splitR" type="number" min="0" max="200" value="0" inputmode="numeric"></label></div><div class="level-line"><span>Schwächere Seite: <b id="splitWeak">0</b></span><span id="splitRank">Recruit</span></div><div class="mini-progress"><i id="splitBar"></i></div></article>
+  <article class="panel test-card"><div class="exercise-icon">▰</div><h3>Plank</h3><p class="muted">Rumpfstabilität · Sekunden</p><label>Haltezeit in Sekunden<input id="plank" type="number" min="0" max="1800" value="0" inputmode="numeric"></label><div class="level-line"><span>Level <b id="plankLevel">0</b>/10</span><span id="plankRank">Recruit</span></div><div class="mini-progress"><i id="plankBar"></i></div></article>
+ </div>
+ <div class="panel test-summary"><div><div class="eyebrow">VORLÄUFIGE GESAMTWERTUNG</div><h2 id="testRank">RECRUIT</h2><p class="muted" id="testScore">Durchschnittliches Level: 0/10</p></div><button class="primary" id="saveTest">Leistungstest speichern</button></div>
+ <p class="fine">FITRANK-eigene Richtwerte, keine medizinisch oder wissenschaftlich normierten Leistungsstandards. Teste dich ausgeruht und mit sauberer Technik.</p>
+</section>
+<section id="camera" class="view">
+ <div class="section-head"><div><div class="eyebrow">CAMERA ASSIST</div><h2>Kamera-Trainingsmodus</h2></div><span class="pill">BETA</span></div>
+ <div class="panel">
+  <p class="muted">Kamera-Vorschau plus Trainingszähler. Die Kamera zählt Bewegungen nicht automatisch zuverlässig; nutze die großen Zählertasten. Ein echter KI-Pose-Schätzer ist in dieser Offline-Version nicht eingebaut.</p>
+  <label>Übung<select id="cameraExercise"><option>Liegestütze</option><option>Sit-ups</option><option>Bulgarian Split Squats – links</option><option>Bulgarian Split Squats – rechts</option></select></label>
+  <div class="camera-frame"><video id="video" autoplay muted playsinline></video><div id="cameraPlaceholder">KAMERA BEREIT<br><small>Starte die Kamera mit deiner Zustimmung.</small></div></div>
+  <div class="camera-actions"><button class="primary" id="startCamera">Kamera starten</button><button class="secondary" id="stopCamera" disabled>Stoppen</button></div>
+  <div class="counter"><button id="minusRep" class="counter-btn">−</button><div><strong id="repCount">0</strong><small>WIEDERHOLUNGEN</small></div><button id="plusRep" class="counter-btn">+</button></div>
+  <div class="camera-actions"><button class="secondary" id="resetRep">Zähler zurücksetzen</button><button class="primary" id="useRep">Wert in Leistungstest übernehmen</button></div>
+  <p class="fine" id="cameraStatus">Kamerazugriff funktioniert nur über HTTPS oder localhost und nach Freigabe.</p>
+ </div>
+</section>
+<section id="stats" class="view">
+ <div class="section-head"><div><div class="eyebrow">AFTER ACTION REVIEW</div><h2>Statistiken</h2></div><button class="ghost small" id="exportData">Daten exportieren</button></div>
+ <div class="grid three stats-kpis"><article class="panel"><small>Tests</small><b id="statTests">0</b></article><article class="panel"><small>Challenges</small><b id="statChallenges">0</b></article><article class="panel"><small>Gesamt-XP</small><b id="statXP">0</b></article></div>
+ <article class="panel"><h3>Leistungsentwicklung</h3><canvas id="progressChart" height="210"></canvas><p class="fine">Diagramm zeigt dein durchschnittliches Level je gespeichertem Test.</p></article>
+ <article class="panel"><div class="section-head"><h3>Testverlauf</h3><button class="ghost small" id="clearHistory">Verlauf löschen</button></div><div id="historyList" class="history-list"><p class="muted">Noch keine gespeicherten Tests.</p></div></article>
+</section>
+<section id="missions" class="view">
+ <div class="section-head"><div><div class="eyebrow">MISSION CONTROL</div><h2>Challenges</h2></div><span class="pill green" id="missionCount">0 / 5</span></div>
+ <p class="muted">Challenges sind tägliche oder einmalige Ziele. Markiere eine Mission erst nach erfolgreichem Abschluss als erledigt.</p><div id="missionList" class="mission-list"></div>
+</section>
+<section id="profile" class="view">
+ <div class="section-head"><div><div class="eyebrow">PERSONAL RECORD</div><h2>Profil & Einstellungen</h2></div></div>
+ <article class="panel profile-form">
+  <label>Codename<input id="codename" maxlength="24" placeholder="OPERATOR"></label>
+  <div class="grid two"><label>Alter<input id="age" type="number" min="13" max="100" placeholder="z. B. 24"></label><label>Körpergröße (cm)<input id="height" type="number" min="100" max="230" placeholder="188"></label></div>
+  <div class="grid two"><label>Gewicht (kg)<input id="weight" type="number" min="30" max="300" step=".1" placeholder="84"></label><label>Einheit<select id="units"><option value="metric">Metrisch</option></select></label></div>
+  <button class="primary" id="saveProfile">Profil speichern</button>
+ </article>
+ <article class="panel"><h3>Rangsystem</h3><div id="rankList" class="rank-list"></div></article>
+ <article class="panel danger-zone"><h3>Datenschutz & Daten</h3><p class="muted">Alle Profildaten und Tests bleiben in diesem Browser auf diesem Gerät. Es gibt keinen Account und keinen Server-Sync. Beim Löschen der Website-Daten können Einträge verloren gehen.</p><div class="camera-actions"><button class="secondary" id="importData">Backup importieren</button><button class="danger" id="resetAll">Alle Daten löschen</button></div><input id="importFile" type="file" accept="application/json" hidden></article>
+</section>
+</main>
+<footer><span>FITRANK 3.0</span><span>BUILT FOR PROGRESS · LOCAL FIRST</span></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
